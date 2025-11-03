@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+  <h2 class="fw-semibold mb-3">Welcome to <span style="color:#7c6f62;">Smart Dine</span> 🍽️</h2>
+  <p class="text-muted mb-5">
+    Discover your next favourite restaurant — intelligently, beautifully, and effortlessly.
+  </p>
+</div>
+
+<div class="row justify-content-center g-4">
+  <div class="col-md-4">
+    <div class="card p-4 text-center">
+      <h5>🍴 Cuisine Classifier</h5>
+      <p class="text-muted">Predict the cuisine type based on your city, cost, and price range.</p>
+      <a href="/classify" class="btn btn-custom mt-2">Try Classifier</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-4 text-center">
+      <h5>🥗 Restaurant Recommender</h5>
+      <p class="text-muted">Get personalized restaurant recommendations that match your taste.</p>
+      <a href="/recommend" class="btn btn-custom mt-2">Get Recommendations</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-4 text-center">
+      <h5>📊 City Insights</h5>
+      <p class="text-muted">Explore dining trends, average costs, and top-rated cities on a map.</p>
+      <a href="/insights" class="btn btn-custom mt-2">View Insights</a>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-5">
+  <p style="color:#6b6056;">
+    “Good food is the foundation of genuine happiness.” — Auguste Escoffier
+  </p>
+</div>
+{% endblock %}

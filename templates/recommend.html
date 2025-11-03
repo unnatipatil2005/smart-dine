@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow p-4" style="border-radius: 20px; background-color: #fff8f0;">
+  <h3 class="text-center mb-4" style="color: #5a3e2b;">🍽️ SmartDine — Restaurant Recommender</h3>
+
+  <form method="POST">
+    <div class="mb-3">
+      <label for="cuisine" class="form-label fw-semibold">Cuisine (optional):</label>
+      <input type="text" id="cuisine" name="cuisine" class="form-control" placeholder="e.g. Italian, Continental, Chinese">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">City:</label>
+      <select name="city" class="form-select" required>
+        {% for c in cities %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Price Range:</label>
+      <select name="price" class="form-select" required>
+        {% for p in prices %}
+          <option value="{{ p }}">{{ p }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn w-100 fw-bold" style="background-color:#d8a75f; color:white;">
+      Get Recommendations
+    </button>
+  </form>
+
+  {% if recommendations %}
+    <div class="mt-4">
+      <h5 class="fw-semibold" style="color:#5a3e2b;">Top Recommendations:</h5>
+      <ul class="list-group list-group-flush">
+        {% for r in recommendations %}
+          <li class="list-group-item d-flex justify-content-between align-items-center" style="background-color:#fffdf8;">
+            <div>
+              <strong>{{ r['Restaurant Name'] }}</strong><br>
+              <small class="text-muted">{{ r['Cuisines'] }}</small>
+            </div>
+            <div class="text-end">
+              ⭐ {{ r['Aggregate rating'] }}<br>
+              💰 ₹{{ r['Average Cost for two'] }}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% elif recommendations == [] %}
+    <div class="alert alert-warning mt-3 text-center">
+      No matching restaurants found.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

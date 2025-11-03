@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center mb-4">🌆 City Insights</h3>
+
+<p class="text-muted text-center">Discover trends, costs, and ratings across major cities.</p>
+
+<div class="table-responsive">
+  {{ tables|safe }}
+</div>
+
+<hr>
+
+<h4 class="mt-4 mb-3">🗺 Explore Restaurant Locations</h4>
+<iframe src="{{ url_for('static', filename='restaurant_map.html') }}" width="100%" height="600"></iframe>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h3 class="text-center mb-4" style="color: #5a3e2b;">🍴 Cuisine Classifier</h3>
+
+  <form method="POST">
+    <div class="mb-3">
+      <label for="city" class="form-label">Select City:</label>
+      <select name="city" class="form-select" required>
+        {% for c in cities %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="avg_cost" class="form-label">Average Cost for Two (₹):</label>
+      <input type="number" name="avg_cost" class="form-control" placeholder="e.g., 1200" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="price" class="form-label">Select Price Range:</label>
+      <select name="price" class="form-select" required>
+        {% for p in price_ranges %}
+          <option value="{{ p }}">{{ p }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn w-100 fw-bold" style="background-color:#d8a75f; color:white;">Get Classification</button>
+
+  </form>
+
+  {% if prediction %}
+    <div class="alert alert-success mt-4 text-center">
+      <strong>{{ prediction }}</strong>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

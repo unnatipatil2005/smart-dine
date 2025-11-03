@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.log
+*.db
+
+# Virtual Environment
+venv/
+env/
+.venv/
+ENV/
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Flask
+instance/
+*.sqlite
+*.sqlite3
+
+# Datasets
+data/*.csv
+data/*.xlsx
+
+# Model files (optional if too large)
+*.h5
+*.joblib
+*.sav
+
+# Environment / Credentials
+.env
+*.env
+config.json
